@@ -27,6 +27,11 @@ class StoreCvDTO
     private string $phone;
 
     /**
+     * @var string|null
+     */
+    private ?string $whatsapp = null;
+
+    /**
      * @var string
      */
     private string $birthday;
@@ -57,6 +62,7 @@ class StoreCvDTO
         $dto->setFio($data['fio']);
         $dto->setEmail($data['email']);
         $dto->setPhone($data['phone']);
+        $dto->setWhatsapp($data['whatsapp'] ?? null);
         $dto->setBirthday($data['birthday']);
         $dto->setSex($data['sex']);
         $dto->setDescription($data['description'] ?? null);
@@ -191,5 +197,21 @@ class StoreCvDTO
     public function setFile(?UploadedFile $file): void
     {
         $this->file = $file;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getWhatsapp(): ?string
+    {
+        return $this->whatsapp;
+    }
+
+    /**
+     * @param string|null $whatsapp
+     */
+    public function setWhatsapp(?string $whatsapp): void
+    {
+        $this->whatsapp = $whatsapp;
     }
 }

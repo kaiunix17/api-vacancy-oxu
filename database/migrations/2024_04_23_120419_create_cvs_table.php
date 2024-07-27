@@ -25,6 +25,7 @@ return new class extends Migration
                 ->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('fio');
             $table->string('email')->unique();
+            $table->string('whatsapp')->unique()->nullable();
             $table->string('phone');
             $table->string('birthday');
             $table->string('sex');

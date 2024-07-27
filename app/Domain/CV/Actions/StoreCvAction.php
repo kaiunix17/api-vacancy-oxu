@@ -24,6 +24,7 @@ class StoreCvAction
             $cv->fio = $dto->getFio();
             $cv->email = $dto->getEmail();
             $cv->phone = $dto->getPhone();
+            $cv->whatsapp = $dto->getWhatsapp();
             $cv->birthday = $dto->getBirthday();
             $cv->sex = $dto->getSex();
             $cv->description = $dto->getDescription();

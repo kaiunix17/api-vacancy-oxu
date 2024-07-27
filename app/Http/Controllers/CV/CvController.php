@@ -44,6 +44,7 @@ class CvController extends Controller
             $request->validate([
                 'vacancy_id' => 'required',
                 'email' => 'required|unique:cvs,email',
+                'whatsapp' => 'nullable|unique:cvs,whatsapp',
                 'fio' => 'required|string',
                 'phone' => 'required',
                 'birthday' => 'required',
