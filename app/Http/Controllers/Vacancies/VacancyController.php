@@ -109,6 +109,14 @@ class VacancyController extends Controller
         ]);
     }
 
+    public function updateStatus(Request $request, Vacancy $vacancy)
+    {
+        $vacancy->status = $vacancy->status == 0 ? 1 : 0;
+        $vacancy->save();
+
+        return redirect()->back()->with('success', 'Vakansiya statusi yangilandi!');
+    }
+
     /**
      * Update the specified resource in storage.
      */

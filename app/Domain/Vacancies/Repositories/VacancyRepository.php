@@ -39,6 +39,7 @@ class VacancyRepository
     {
         return Vacancy::query()
             ->with('category')
+            ->where('status', '=', 1)
             ->where('category_id',$category_id)
             ->orderByDesc('id')
             ->get();
@@ -62,7 +63,7 @@ class VacancyRepository
      */
     public function countVacancies($filter): mixed
     {
-        return Vacancy::query()
+        return Vacancy::query()->where('status', '=', 1)
             ->Filter($filter)
             ->count();
     }

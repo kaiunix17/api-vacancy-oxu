@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'auth'])->name('auth.login');
 Route::get('/logout', [AuthController::class, 'logout'])->name('auth.logout');
+Route::put('/dashboard/vacancies/{vacancy}/status', [VacancyController::class, 'updateStatus'])
+    ->name('dashboard.vacancies.updateStatus');
 
 Route::group(['prefix' => 'dashboard','as' => 'dashboard.', 'middleware' => ['auth:sanctum', 'admin']], function () {
     Route::get('index', [HomeController::class, 'index'])->name('home');
