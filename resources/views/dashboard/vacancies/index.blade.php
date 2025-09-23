@@ -12,7 +12,7 @@
                         <label for="category_id">Yo'nalish</label><br>
                         <select id="category_id" name="category_id"
                                 class="form-control">
-                            <option value="">Kategriyani tanlang!</option>
+                            <option value="">Kategoriyani tanlang!</option>
                             @foreach($categories as $category)
                                 @if(request()->category_id == $category->id)
                                     <option selected value="{{$category->id}}">{{ $category->title }}</option>
@@ -185,6 +185,21 @@
                                         <button
                                             onclick="return confirm('Siz ushbu vakansiyani o\'chirmoqchimisiz?');"
                                             type="submit" class="btn btn-sm btn-danger"><i class="ph-trash"></i>
+                                        </button>
+                                    </form>
+
+                                    <form action="{{ route('dashboard.vacancies.updateStatus',$vacancy) }}" method="post">
+                                        @csrf
+                                        @method('PUT')
+                                        <button type="submit"
+                                                class="btn btn-sm {{ $vacancy->status == 0 ? 'btn-success' : 'btn-warning' }}"
+                                                style="margin-left:7px;">
+
+                                            @if($vacancy->status == 0)
+                                                <i class="ph-eye"></i>
+                                            @else
+                                                <i class="ph-eye-slash"></i>
+                                            @endif
                                         </button>
                                     </form>
                                 </div>
